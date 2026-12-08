@@ -1,0 +1,41 @@
+relationship 8bfbd3dd-5b58-5e2b-9721-ec751623917e
+	fromColumn: FactFlight.'FlightDate'
+	toColumn: DimDate.'Date'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship d869e77b-b403-5685-a5f3-7f1ed4993e43
+	fromColumn: FactFlight.'CarrierID'
+	toColumn: DimCarrier.'CarrierID'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship e167cbf2-d892-5a7e-b8a0-d4f99c1f2570
+	fromColumn: FactFlight.'OriginAirportID'
+	toColumn: DimOrigin.'AirportID'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 66b57f26-3390-5991-8644-18fb15c1b450
+	fromColumn: FactFlight.'DestAirportID'
+	toColumn: DimDestination.'AirportID'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 8c38f828-259c-5196-b400-1a9fd3149e3d
+	fromColumn: FactFlight.'RouteKey'
+	toColumn: DimRoute.'RouteKey'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection
+
+relationship 0d6b9c4e-1b88-5a71-8199-69feb7308594
+	fromColumn: FactDelayCause.'FlightKey'
+	toColumn: FactFlight.'FlightKey'
+	fromCardinality: many
+	toCardinality: one
+	crossFilteringBehavior: oneDirection

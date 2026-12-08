@@ -1,0 +1,4 @@
+role SFO_Origin_Example
+	modelPermission: read
+
+	tablePermission DimOrigin = DimOrigin[Airport] = "SFO"

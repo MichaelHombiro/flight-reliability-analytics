@@ -1,0 +1,58 @@
+// Reference definitions. Measures are already in the TMDL model.
+
+// All reporting-carrier scheduled records touching SFO or JFK, within current filters.
+Scheduled flights = COUNTROWS(FactFlight)
+
+// Non-cancelled, non-diverted flights with a valid signed arrival delay.
+Eligible arrivals = SUM(FactFlight[EligibleArrival])
+
+// Eligible arrival delay less than 15 minutes.
+On time arrivals = SUM(FactFlight[OnTimeArrival])
+
+// Eligible on-time arrivals / eligible arrivals; not all scheduled flights.
+On time arrival rate = DIVIDE([On time arrivals],[Eligible arrivals])
+
+// Source cancellation flag equals 1.
+Cancelled flights = SUM(FactFlight[Cancelled])
+
+// Cancelled records / all scheduled records.
+Cancellation rate = DIVIDE([Cancelled flights],[Scheduled flights])
+
+// Source diversion flag equals 1.
+Diverted flights = SUM(FactFlight[Diverted])
+
+// Diverted records / all scheduled records.
+Diversion rate = DIVIDE([Diverted flights],[Scheduled flights])
+
+// Minutes, including negative early arrivals, among eligible flights.
+Mean signed arrival delay = CALCULATE(AVERAGE(FactFlight[ArrivalDelay]),FactFlight[EligibleArrival]=1)
+
+// Mean of the source nonnegative arrival-delay field, among eligible flights.
+Mean nonnegative arrival delay = CALCULATE(AVERAGE(FactFlight[NonnegativeArrivalDelay]),FactFlight[EligibleArrival]=1)
+
+// 90th percentile of signed arrival delay among eligible flights.
+P90 signed arrival delay = PERCENTILEX.INC(FILTER(FactFlight,FactFlight[EligibleArrival]=1),FactFlight[ArrivalDelay],0.9)
+
+// Includes cancellations and diversions; these are not assumed to be on time.
+Missing arrival records = COUNTROWS(FILTER(FactFlight,ISBLANK(FactFlight[ArrivalDelay])))
+
+// Missing signed arrival delay despite no cancellation/diversion flag.
+Unexpected missing arrivals = COUNTROWS(FILTER(FactFlight,FactFlight[Cancelled]=0 && FactFlight[Diverted]=0 && ISBLANK(FactFlight[ArrivalDelay])))
+
+// Reported components for eligible flights arriving 15+ minutes late; not all disruptions.
+Reported cause minutes = SUM(FactDelayCause[Minutes])
+
+// Eligible delayed flights with at least one nonblank reported cause component.
+Cause reporting flights = DISTINCTCOUNT(FactDelayCause[FlightKey])
+
+// Share of reported delay-cause minutes in the selected flight scope.
+Cause minute share = DIVIDE([Reported cause minutes],CALCULATE([Reported cause minutes],REMOVEFILTERS(FactDelayCause[DelayCause])))
+
+// Analyst comparison screen; not a statistical test.
+Volume flag = IF([Eligible arrivals]<100,"Low volume: eligible n < 100","Eligible n at least 100")
+
+// Makes the on-time denominator visible relative to scheduled records.
+Eligible arrival coverage = DIVIDE([Eligible arrivals],[Scheduled flights])
+
+// Dynamic selection title.
+Reliability title = "Reliability | " & FORMAT(MIN(DimDate[Date]),"mmm yyyy") & " to " & FORMAT(MAX(DimDate[Date]),"mmm yyyy")

@@ -1,0 +1,28 @@
+table DimCarrier
+	lineageTag: b9d7b16f-82a5-53c2-b0e0-4fd43f21df54
+
+	column 'CarrierID'
+		dataType: int64
+		lineageTag: 00c8d5ed-57b5-59e1-9816-8d662e5822af
+		summarizeBy: none
+		sourceColumn: CarrierID
+		isKey
+		isHidden
+
+	column 'Carrier'
+		dataType: string
+		lineageTag: 172b825a-fd98-5de6-a014-328daae5f336
+		summarizeBy: none
+		sourceColumn: Carrier
+
+	partition DimCarrier = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/02_Flight_Reliability_and_Disruption/data/model/DimCarrier.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"CarrierID", Int64.Type}, {"Carrier", type text}}, "en-US")
+			in
+			    Typed

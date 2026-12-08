@@ -1,0 +1,401 @@
+{
+  "version": "1.0.0",
+  "status": "Local data product; Desktop validation pending",
+  "owner_roles": {
+    "business": "Portfolio author / intended analytical consumer",
+    "technical": "Portfolio author",
+    "steward": "Portfolio author; source publisher retains upstream stewardship"
+  },
+  "refresh": "Frozen 2026-12-07 snapshot; proposal: monthly for BTS, immutable historical SFO",
+  "tables": {
+    "DimOrigin": {
+      "rows": 109,
+      "key": "AirportID",
+      "grain": "One airport ID; independent role-playing dimension",
+      "columns": [
+        {
+          "name": "AirportID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Airport",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "City",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 2911
+    },
+    "DimDestination": {
+      "rows": 109,
+      "key": "AirportID",
+      "grain": "One airport ID; independent role-playing dimension",
+      "columns": [
+        {
+          "name": "AirportID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Airport",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "City",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 2911
+    },
+    "DimCarrier": {
+      "rows": 11,
+      "key": "CarrierID",
+      "grain": "One DOT reporting carrier",
+      "columns": [
+        {
+          "name": "CarrierID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Carrier",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 117
+    },
+    "DimRoute": {
+      "rows": 307,
+      "key": "RouteKey",
+      "grain": "One directional airport pair",
+      "columns": [
+        {
+          "name": "RouteKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Origin",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Dest",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Route",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 9851
+    },
+    "DimDate": {
+      "rows": 365,
+      "key": "Date",
+      "grain": "One calendar day",
+      "columns": [
+        {
+          "name": "Date",
+          "type": "dateTime",
+          "nulls": 0
+        },
+        {
+          "name": "Year",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "MonthNumber",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "MonthName",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "YearMonth",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Quarter",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DayOfWeek",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 15171
+    },
+    "FactFlight": {
+      "rows": 485063,
+      "key": "FlightKey",
+      "grain": "One reporting-carrier scheduled flight",
+      "columns": [
+        {
+          "name": "FlightKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "FlightDate",
+          "type": "dateTime",
+          "nulls": 0
+        },
+        {
+          "name": "CarrierID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "FlightNumber",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "OriginAirportID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "DestAirportID",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "RouteKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "CRSDepTime",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "ScheduledDepartureMinute",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "ScheduledDepartureDayOffset",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "DepartureBand",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "ArrivalDelay",
+          "type": "double",
+          "nulls": 7600
+        },
+        {
+          "name": "NonnegativeArrivalDelay",
+          "type": "double",
+          "nulls": 7600
+        },
+        {
+          "name": "DepartureDelay",
+          "type": "double",
+          "nulls": 6021
+        },
+        {
+          "name": "Cancelled",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "Diverted",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "EligibleArrival",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "OnTimeArrival",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "ArrivalBand",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "ArrivalBandSort",
+          "type": "int64",
+          "nulls": 0
+        },
+        {
+          "name": "CancellationCode",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DistanceMiles",
+          "type": "double",
+          "nulls": 0
+        },
+        {
+          "name": "CarrierDelay",
+          "type": "double",
+          "nulls": 376401
+        },
+        {
+          "name": "WeatherDelay",
+          "type": "double",
+          "nulls": 376401
+        },
+        {
+          "name": "NASDelay",
+          "type": "double",
+          "nulls": 376401
+        },
+        {
+          "name": "SecurityDelay",
+          "type": "double",
+          "nulls": 376401
+        },
+        {
+          "name": "LateAircraftDelay",
+          "type": "double",
+          "nulls": 376401
+        },
+        {
+          "name": "SourceFile",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "SourceRow",
+          "type": "int64",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 103877013
+    },
+    "FactDelayCause": {
+      "rows": 543310,
+      "key": [
+        "FlightKey",
+        "DelayCause"
+      ],
+      "grain": "One reported delay component per eligible delayed flight",
+      "columns": [
+        {
+          "name": "FlightKey",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "DelayCause",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Minutes",
+          "type": "double",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 30595237
+    },
+    "ReportNotes": {
+      "rows": 9,
+      "key": "Topic",
+      "grain": "One report methodology or catalogue note",
+      "columns": [
+        {
+          "name": "Topic",
+          "type": "string",
+          "nulls": 0
+        },
+        {
+          "name": "Detail",
+          "type": "string",
+          "nulls": 0
+        }
+      ],
+      "csv_bytes": 1077
+    }
+  },
+  "relationships": [
+    {
+      "many_table": "FactFlight",
+      "many_column": "FlightDate",
+      "one_table": "DimDate",
+      "one_column": "Date",
+      "direction": "one to many only"
+    },
+    {
+      "many_table": "FactFlight",
+      "many_column": "CarrierID",
+      "one_table": "DimCarrier",
+      "one_column": "CarrierID",
+      "direction": "one to many only"
+    },
+    {
+      "many_table": "FactFlight",
+      "many_column": "OriginAirportID",
+      "one_table": "DimOrigin",
+      "one_column": "AirportID",
+      "direction": "one to many only"
+    },
+    {
+      "many_table": "FactFlight",
+      "many_column": "DestAirportID",
+      "one_table": "DimDestination",
+      "one_column": "AirportID",
+      "direction": "one to many only"
+    },
+    {
+      "many_table": "FactFlight",
+      "many_column": "RouteKey",
+      "one_table": "DimRoute",
+      "one_column": "RouteKey",
+      "direction": "one to many only"
+    },
+    {
+      "many_table": "FactDelayCause",
+      "many_column": "FlightKey",
+      "one_table": "FactFlight",
+      "one_column": "FlightKey",
+      "direction": "one to many only"
+    }
+  ],
+  "rules": [
+    "Keys must be present and unique at declared grain",
+    "Foreign keys must resolve to the corresponding dimension",
+    "No unexplained row removal or duplication",
+    "Raw observation coverage must agree with the scope manifest"
+  ],
+  "execution": {
+    "Python": "executed",
+    "Power_Query": "authored; Desktop execution pending",
+    "DAX": "authored; engine execution pending",
+    "BigQuery": "authored; cloud execution pending",
+    "Alteryx": "implementation guide; execution pending"
+  }
+}

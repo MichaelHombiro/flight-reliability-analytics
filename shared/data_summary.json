@@ -1,0 +1,166 @@
+{
+  "2": {
+    "scheduled": 485063,
+    "cancelled": 6400,
+    "diverted": 1199,
+    "eligible": 477463,
+    "ontime": 368801,
+    "mean": 7.1578195587930376,
+    "ontime_rate": 0.7724179674655418,
+    "cancellation_rate": 0.013194162407769713,
+    "diversion_rate": 0.0024718438635806072,
+    "missing_arrival": 7600,
+    "missing_arrival_non_cancel_non_divert": 1,
+    "monthly": [
+      {
+        "Month": "2025-01",
+        "Scheduled": 37326,
+        "Eligible": 36784,
+        "OnTime": 30690,
+        "Cancelled": 465,
+        "Diverted": 77,
+        "OnTimeRate": 0.8343301435406698,
+        "CancellationRate": 0.012457804211541553
+      },
+      {
+        "Month": "2025-02",
+        "Scheduled": 34683,
+        "Eligible": 34077,
+        "OnTime": 26239,
+        "Cancelled": 532,
+        "Diverted": 74,
+        "OnTimeRate": 0.7699914898611967,
+        "CancellationRate": 0.015338926851771762
+      },
+      {
+        "Month": "2025-03",
+        "Scheduled": 40214,
+        "Eligible": 39808,
+        "OnTime": 31319,
+        "Cancelled": 287,
+        "Diverted": 119,
+        "OnTimeRate": 0.7867514067524116,
+        "CancellationRate": 0.0071368180235738795
+      },
+      {
+        "Month": "2025-04",
+        "Scheduled": 40441,
+        "Eligible": 40249,
+        "OnTime": 33336,
+        "Cancelled": 122,
+        "Diverted": 70,
+        "OnTimeRate": 0.8282441799796268,
+        "CancellationRate": 0.003016740436685542
+      },
+      {
+        "Month": "2025-05",
+        "Scheduled": 42551,
+        "Eligible": 42275,
+        "OnTime": 32502,
+        "Cancelled": 207,
+        "Diverted": 69,
+        "OnTimeRate": 0.7688231815493791,
+        "CancellationRate": 0.004864750534652534
+      },
+      {
+        "Month": "2025-06",
+        "Scheduled": 41756,
+        "Eligible": 41059,
+        "OnTime": 30146,
+        "Cancelled": 578,
+        "Diverted": 119,
+        "OnTimeRate": 0.7342117440755985,
+        "CancellationRate": 0.013842322061500144
+      },
+      {
+        "Month": "2025-07",
+        "Scheduled": 43273,
+        "Eligible": 41621,
+        "OnTime": 29350,
+        "Cancelled": 1449,
+        "Diverted": 203,
+        "OnTimeRate": 0.7051728694649335,
+        "CancellationRate": 0.033485083077207496
+      },
+      {
+        "Month": "2025-08",
+        "Scheduled": 42245,
+        "Eligible": 41802,
+        "OnTime": 32834,
+        "Cancelled": 340,
+        "Diverted": 103,
+        "OnTimeRate": 0.7854648102961581,
+        "CancellationRate": 0.008048289738430584
+      },
+      {
+        "Month": "2025-09",
+        "Scheduled": 39636,
+        "Eligible": 39365,
+        "OnTime": 32123,
+        "Cancelled": 188,
+        "Diverted": 82,
+        "OnTimeRate": 0.8160294678013463,
+        "CancellationRate": 0.00474316278130992
+      },
+      {
+        "Month": "2025-10",
+        "Scheduled": 42137,
+        "Eligible": 41690,
+        "OnTime": 32033,
+        "Cancelled": 352,
+        "Diverted": 95,
+        "OnTimeRate": 0.7683617174382346,
+        "CancellationRate": 0.008353703396065216
+      },
+      {
+        "Month": "2025-11",
+        "Scheduled": 40208,
+        "Eligible": 39189,
+        "OnTime": 30084,
+        "Cancelled": 930,
+        "Diverted": 89,
+        "OnTimeRate": 0.7676643956212202,
+        "CancellationRate": 0.02312972542777557
+      },
+      {
+        "Month": "2025-12",
+        "Scheduled": 40593,
+        "Eligible": 39544,
+        "OnTime": 28145,
+        "Cancelled": 950,
+        "Diverted": 99,
+        "OnTimeRate": 0.7117388225773822,
+        "CancellationRate": 0.02340304978690907
+      }
+    ],
+    "origin_hubs": [
+      {
+        "Airport": "SFO",
+        "Scheduled": 144495,
+        "Eligible": 142973,
+        "OnTime": 114688,
+        "Cancelled": 1080,
+        "OnTimeRate": 0.8021654438250578,
+        "CancellationRate": 0.00747430706944877
+      },
+      {
+        "Airport": "JFK",
+        "Scheduled": 104760,
+        "Eligible": 102370,
+        "OnTime": 76921,
+        "Cancelled": 2116,
+        "OnTimeRate": 0.7514017778646088,
+        "CancellationRate": 0.020198549064528445
+      }
+    ],
+    "cause_minutes": {
+      "CarrierDelay": 2363002.0,
+      "LateAircraftDelay": 2754935.0,
+      "NASDelay": 2346600.0,
+      "SecurityDelay": 11414.0,
+      "WeatherDelay": 295831.0
+    },
+    "clock_2400": 0,
+    "source_rows_scanned": 7001619
+  }
+}

@@ -1,0 +1,34 @@
+table DimDestination
+	lineageTag: 243120e7-1660-55a6-88e8-3ef011e84e76
+
+	column 'AirportID'
+		dataType: int64
+		lineageTag: 24e6d4bb-36cb-5418-b7c1-273bdca0c59e
+		summarizeBy: none
+		sourceColumn: AirportID
+		isKey
+		isHidden
+
+	column 'Airport'
+		dataType: string
+		lineageTag: 8e316547-f69c-50eb-b677-361535afea6f
+		summarizeBy: none
+		sourceColumn: Airport
+
+	column 'City'
+		dataType: string
+		lineageTag: 6691c35c-5a6d-55f8-9a2c-fe743883cc28
+		summarizeBy: none
+		sourceColumn: City
+
+	partition DimDestination = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/02_Flight_Reliability_and_Disruption/data/model/DimDestination.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"AirportID", Int64.Type}, {"Airport", type text}, {"City", type text}}, "en-US")
+			in
+			    Typed

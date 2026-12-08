@@ -1,0 +1,9 @@
+{
+  "repository": "MichaelHombiro/flight-reliability-analytics",
+  "release_tag": "v1.0.0-pbip",
+  "asset": "flight-reliability-analytics-data.zip",
+  "sha256": "6d17efd8b9da33c09989d1f66e3a4fb91089ca4a932afe220bb1951748c6e80b",
+  "size_bytes": 53939149,
+  "project_folder": "02_Flight_Reliability_and_Disruption",
+  "snapshot_retrieved": "2026-12-07"
+}

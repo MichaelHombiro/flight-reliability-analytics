@@ -1,0 +1,33 @@
+table FactDelayCause
+	lineageTag: 58c2ddac-4bda-5442-9ee8-8b0f7e3c03f3
+
+	column 'FlightKey'
+		dataType: string
+		lineageTag: 3ecd93cb-8c82-5d1b-9de6-c74c4eac7293
+		summarizeBy: none
+		sourceColumn: FlightKey
+		isHidden
+
+	column 'DelayCause'
+		dataType: string
+		lineageTag: c46b3f23-db5c-5f8f-b8a5-9a156653b71a
+		summarizeBy: none
+		sourceColumn: DelayCause
+
+	column 'Minutes'
+		dataType: double
+		lineageTag: 57a7b3cf-683f-540a-bef5-2164820373b5
+		summarizeBy: none
+		sourceColumn: Minutes
+
+	partition FactDelayCause = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/02_Flight_Reliability_and_Disruption/data/model/FactDelayCause.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"FlightKey", type text}, {"DelayCause", type text}, {"Minutes", type number}}, "en-US")
+			in
+			    Typed

@@ -1,0 +1,32 @@
+[
+  {
+    "page": "Executive reliability",
+    "page_id": "3fa775c770a65edf81a8",
+    "hidden": false,
+    "visuals": 19
+  },
+  {
+    "page": "Delay patterns",
+    "page_id": "d98250fbdee45adc8a4b",
+    "hidden": false,
+    "visuals": 19
+  },
+  {
+    "page": "Airport and routes",
+    "page_id": "84402ec76f485e248a7f",
+    "hidden": false,
+    "visuals": 18
+  },
+  {
+    "page": "Method and quality",
+    "page_id": "2f073ee62ea45de3bde5",
+    "hidden": false,
+    "visuals": 11
+  },
+  {
+    "page": "Source records",
+    "page_id": "bc6d04fa2cb152f4ac04",
+    "hidden": true,
+    "visuals": 10
+  }
+]

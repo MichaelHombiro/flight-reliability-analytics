@@ -1,0 +1,137 @@
+{
+  "2": [
+    {
+      "name": "Scheduled flights",
+      "expression": "COUNTROWS(FactFlight)",
+      "formatString": "#,0",
+      "description": "All reporting-carrier scheduled records touching SFO or JFK, within current filters.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Eligible arrivals",
+      "expression": "SUM(FactFlight[EligibleArrival])",
+      "formatString": "#,0",
+      "description": "Non-cancelled, non-diverted flights with a valid signed arrival delay.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "On time arrivals",
+      "expression": "SUM(FactFlight[OnTimeArrival])",
+      "formatString": "#,0",
+      "description": "Eligible arrival delay less than 15 minutes.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "On time arrival rate",
+      "expression": "DIVIDE([On time arrivals],[Eligible arrivals])",
+      "formatString": "0.0%",
+      "description": "Eligible on-time arrivals / eligible arrivals; not all scheduled flights.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Cancelled flights",
+      "expression": "SUM(FactFlight[Cancelled])",
+      "formatString": "#,0",
+      "description": "Source cancellation flag equals 1.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Cancellation rate",
+      "expression": "DIVIDE([Cancelled flights],[Scheduled flights])",
+      "formatString": "0.00%",
+      "description": "Cancelled records / all scheduled records.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Diverted flights",
+      "expression": "SUM(FactFlight[Diverted])",
+      "formatString": "#,0",
+      "description": "Source diversion flag equals 1.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Diversion rate",
+      "expression": "DIVIDE([Diverted flights],[Scheduled flights])",
+      "formatString": "0.00%",
+      "description": "Diverted records / all scheduled records.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Mean signed arrival delay",
+      "expression": "CALCULATE(AVERAGE(FactFlight[ArrivalDelay]),FactFlight[EligibleArrival]=1)",
+      "formatString": "0.0",
+      "description": "Minutes, including negative early arrivals, among eligible flights.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Mean nonnegative arrival delay",
+      "expression": "CALCULATE(AVERAGE(FactFlight[NonnegativeArrivalDelay]),FactFlight[EligibleArrival]=1)",
+      "formatString": "0.0",
+      "description": "Mean of the source nonnegative arrival-delay field, among eligible flights.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "P90 signed arrival delay",
+      "expression": "PERCENTILEX.INC(FILTER(FactFlight,FactFlight[EligibleArrival]=1),FactFlight[ArrivalDelay],0.9)",
+      "formatString": "0.0",
+      "description": "90th percentile of signed arrival delay among eligible flights.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Missing arrival records",
+      "expression": "COUNTROWS(FILTER(FactFlight,ISBLANK(FactFlight[ArrivalDelay])))",
+      "formatString": "#,0",
+      "description": "Includes cancellations and diversions; these are not assumed to be on time.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Unexpected missing arrivals",
+      "expression": "COUNTROWS(FILTER(FactFlight,FactFlight[Cancelled]=0 && FactFlight[Diverted]=0 && ISBLANK(FactFlight[ArrivalDelay])))",
+      "formatString": "#,0",
+      "description": "Missing signed arrival delay despite no cancellation/diversion flag.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Reported cause minutes",
+      "expression": "SUM(FactDelayCause[Minutes])",
+      "formatString": "#,0",
+      "description": "Reported components for eligible flights arriving 15+ minutes late; not all disruptions.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Cause reporting flights",
+      "expression": "DISTINCTCOUNT(FactDelayCause[FlightKey])",
+      "formatString": "#,0",
+      "description": "Eligible delayed flights with at least one nonblank reported cause component.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Cause minute share",
+      "expression": "DIVIDE([Reported cause minutes],CALCULATE([Reported cause minutes],REMOVEFILTERS(FactDelayCause[DelayCause])))",
+      "formatString": "0.0%",
+      "description": "Share of reported delay-cause minutes in the selected flight scope.",
+      "displayFolder": "KPIs"
+    },
+    {
+      "name": "Volume flag",
+      "expression": "IF([Eligible arrivals]<100,\"Low volume: eligible n < 100\",\"Eligible n at least 100\")",
+      "formatString": "",
+      "description": "Analyst comparison screen; not a statistical test.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Eligible arrival coverage",
+      "expression": "DIVIDE([Eligible arrivals],[Scheduled flights])",
+      "formatString": "0.0%",
+      "description": "Makes the on-time denominator visible relative to scheduled records.",
+      "displayFolder": "Quality"
+    },
+    {
+      "name": "Reliability title",
+      "expression": "\"Reliability | \" & FORMAT(MIN(DimDate[Date]),\"mmm yyyy\") & \" to \" & FORMAT(MAX(DimDate[Date]),\"mmm yyyy\")",
+      "formatString": "",
+      "description": "Dynamic selection title.",
+      "displayFolder": "Formatting"
+    }
+  ]
+}

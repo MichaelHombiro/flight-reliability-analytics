@@ -1,0 +1,35 @@
+Page,VisualType,Title,Bindings,VisualID,X,Y,Width,Height
+Executive reliability,tableEx,Denominators and coverage,"{""Values"": [""FactFlight.Scheduled flights"", ""FactFlight.Eligible arrivals"", ""FactFlight.On time arrivals"", ""FactFlight.Eligible arrival coverage""]}",5b30be8f14c55704b3a3,798.0,318,458.0,230
+Executive reliability,card,,"{""Values"": [""FactFlight.Diversion rate""]}",5bcad64696c35b6cbbc7,961.5,200,294.5,94
+Executive reliability,lineChart,,"{""Category"": [""DimDate.YearMonth""], ""Y"": [""FactFlight.On time arrival rate""], ""Tooltips"": [""FactFlight.Eligible arrivals"", ""FactFlight.Scheduled flights""]}",82bf2a29cc0250379635,24.0,318,750.0,357
+Executive reliability,card,,"{""Values"": [""FactFlight.Scheduled flights""]}",d17839e1a48e5337af43,24.0,200,294.5,94
+Executive reliability,slicer,,"{""Values"": [""DimDate.YearMonth""]}",1c7277cc798c52d6b7ce,24.0,104,338.6666666666667,80
+Executive reliability,card,,"{""Values"": [""FactFlight.Cancellation rate""]}",fff5954fab48570b9d91,649.0,200,294.5,94
+Executive reliability,card,,"{""Values"": [""FactFlight.On time arrival rate""]}",fd1dbffdc8fb57aaa10e,336.5,200,294.5,94
+Executive reliability,slicer,,"{""Values"": [""DimCarrier.Carrier""]}",c039048b145a567dadc1,378.6666666666667,104,338.6666666666667,80
+Executive reliability,slicer,,"{""Values"": [""DimOrigin.Airport""]}",97cf748cdfe9500e85dd,733.3333333333334,104,338.6666666666667,80
+Executive reliability,clusteredColumnChart,Monthly cancellations,"{""Category"": [""DimDate.MonthName""], ""Y"": [""FactFlight.Cancelled flights""]}",1bc99031fb245e3e8b1e,798.0,565,458.0,110
+Delay patterns,slicer,,"{""Values"": [""DimOrigin.Airport""]}",54f03be747575a5f97db,378.6666666666667,104,338.6666666666667,80
+Delay patterns,clusteredBarChart,Reported cause-minute share,"{""Category"": [""FactDelayCause.DelayCause""], ""Y"": [""FactFlight.Cause minute share""], ""Tooltips"": [""FactFlight.Reported cause minutes""]}",0bbeb98515995f439c85,442.0,318,396.0,357
+Delay patterns,slicer,,"{""Values"": [""DimCarrier.Carrier""]}",8b28bc10771057f88f88,733.3333333333334,104,338.6666666666667,80
+Delay patterns,slicer,,"{""Values"": [""DimDate.YearMonth""]}",c91037f4f14c58218cfc,24.0,104,338.6666666666667,80
+Delay patterns,card,,"{""Values"": [""FactFlight.Cause reporting flights""]}",62064a21606552af85e7,961.5,200,294.5,94
+Delay patterns,card,,"{""Values"": [""FactFlight.P90 signed arrival delay""]}",1c906a36df8052e5acc2,649.0,200,294.5,94
+Delay patterns,clusteredBarChart,Arrival delay distribution,"{""Category"": [""FactFlight.ArrivalBand""], ""Y"": [""FactFlight.Scheduled flights""], ""Tooltips"": [""FactFlight.Eligible arrivals""]}",b266d8f88aef57d99491,24.0,318,396.0,357
+Delay patterns,card,,"{""Values"": [""FactFlight.Mean nonnegative arrival delay""]}",17ea514d3b365ab99a10,336.5,200,294.5,94
+Delay patterns,card,,"{""Values"": [""FactFlight.Mean signed arrival delay""]}",78e4295f1bbc5ccfa3e0,24.0,200,294.5,94
+Delay patterns,clusteredBarChart,On-time rate by scheduled local departure,"{""Category"": [""FactFlight.DepartureBand""], ""Y"": [""FactFlight.On time arrival rate""], ""Tooltips"": [""FactFlight.Eligible arrivals"", ""FactFlight.Volume flag""]}",574951cf1c785f0f89b0,860.0,318,396.0,357
+Airport and routes,pivotTable,Directional route diagnostics,"{""Values"": [""FactFlight.Scheduled flights"", ""FactFlight.Eligible arrivals"", ""FactFlight.On time arrival rate"", ""FactFlight.Cancellation rate"", ""FactFlight.Volume flag""], ""Rows"": [""DimRoute.Route""]}",389b91d64c45586a9dde,24.0,318,850.0,357
+Airport and routes,slicer,,"{""Values"": [""DimDate.YearMonth""]}",40c2919475fb575ab373,24.0,104,338.6666666666667,80
+Airport and routes,card,,"{""Values"": [""FactFlight.Scheduled flights""]}",572186bdea7d596ca34f,24.0,200,294.5,94
+Airport and routes,slicer,,"{""Values"": [""DimDestination.Airport""]}",c6596759c7b85f62a41f,733.3333333333334,104,338.6666666666667,80
+Airport and routes,clusteredBarChart,Hub departures only,"{""Category"": [""DimOrigin.Airport""], ""Y"": [""FactFlight.On time arrival rate""], ""Tooltips"": [""FactFlight.Eligible arrivals"", ""FactFlight.Cancellation rate""]}",1a39cb60695c52af844e,898.0,318,358.0,357
+Airport and routes,card,,"{""Values"": [""FactFlight.On time arrival rate""]}",694c2754148f5b53bb3f,649.0,200,294.5,94
+Airport and routes,slicer,,"{""Values"": [""DimOrigin.Airport""]}",c4fca1a1be955d638573,378.6666666666667,104,338.6666666666667,80
+Airport and routes,card,,"{""Values"": [""FactFlight.Eligible arrivals""]}",0d1d163c822d5b3cad7a,336.5,200,294.5,94
+Airport and routes,card,,"{""Values"": [""FactFlight.Cancellation rate""]}",c1a859fd4b3157e9a94a,961.5,200,294.5,94
+Method and quality,tableEx,Methodology and source coverage,"{""Values"": [""ReportNotes.Topic"", ""ReportNotes.Detail""]}",97c1c0ed3190514ea704,24.0,110,1232.0,440
+Method and quality,card,,"{""Values"": [""FactFlight.Unexpected missing arrivals""]}",84f697623ee25b179464,440.0,575,390.0,110
+Method and quality,card,,"{""Values"": [""FactFlight.Missing arrival records""]}",933a4b497d04545591a7,24.0,575,390.0,110
+Method and quality,card,,"{""Values"": [""FactFlight.Eligible arrivals""]}",5f186fd3c71853bea715,856.0,575,400.0,110
+Source records,tableEx,Flight records,"{""Values"": [""FactFlight.FlightDate"", ""FactFlight.CarrierID"", ""FactFlight.FlightNumber"", ""FactFlight.CRSDepTime"", ""FactFlight.ArrivalDelay"", ""FactFlight.Cancelled"", ""FactFlight.Diverted"", ""FactFlight.SourceFile"", ""FactFlight.SourceRow""]}",3d3bfb42a9da5bdf8881,24.0,170,1232.0,520

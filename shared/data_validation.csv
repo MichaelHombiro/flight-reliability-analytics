@@ -1,0 +1,21 @@
+project,check,status,detail
+2,All 12 months present,PASS,
+2,Flight natural key unique,PASS,"['FlightDate', 'DOT_ID_Reporting_Airline', 'Flight_Number_Reporting_Airline', 'OriginAirportID', 'DestAirportID', 'CRSDepTime']"
+2,Airport IDs have stable attributes,PASS,
+2,No blank arrival treated as eligible,PASS,
+2,On-time is a subset of eligible,PASS,
+2,No invalid scheduled clock values,PASS,
+2,All records meet airport scope,PASS,
+2,DimOrigin key unique and present,PASS,
+2,DimDestination key unique and present,PASS,
+2,DimCarrier key unique and present,PASS,
+2,DimRoute key unique and present,PASS,
+2,DimDate key unique and present,PASS,
+2,FactFlight key unique and present,PASS,
+2,FactDelayCause key unique and present,PASS,
+2,Raw SQL reconciliation: scheduled,PASS,prepared=485063 raw_sql=485063.0
+2,Raw SQL reconciliation: cancelled,PASS,prepared=6400 raw_sql=6400.0
+2,Raw SQL reconciliation: diverted,PASS,prepared=1199 raw_sql=1199.0
+2,Raw SQL reconciliation: eligible,PASS,prepared=477463 raw_sql=477463.0
+2,Raw SQL reconciliation: ontime,PASS,prepared=368801 raw_sql=368801.0
+2,Raw SQL reconciliation: mean,PASS,prepared=7.1578195587930376 raw_sql=7.1578195587930376

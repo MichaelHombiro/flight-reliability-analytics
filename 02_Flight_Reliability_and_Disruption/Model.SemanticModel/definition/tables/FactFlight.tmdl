@@ -1,0 +1,308 @@
+table FactFlight
+	lineageTag: fc2772fe-6725-5c68-b6c1-fa54caa8c2b0
+
+	column 'FlightKey'
+		dataType: string
+		lineageTag: 4dda0abc-8d80-5772-8f9c-937ec655fd39
+		summarizeBy: none
+		sourceColumn: FlightKey
+		isKey
+		isHidden
+
+	column 'FlightDate'
+		dataType: dateTime
+		lineageTag: 80ec3fb5-167e-5661-8d6c-425d5fd781b1
+		summarizeBy: none
+		sourceColumn: FlightDate
+		formatString: yyyy-mm-dd
+
+	column 'CarrierID'
+		dataType: int64
+		lineageTag: 75f96ce4-5f00-549d-8fe7-5a55eafb2a95
+		summarizeBy: none
+		sourceColumn: CarrierID
+		isHidden
+
+	column 'FlightNumber'
+		dataType: string
+		lineageTag: fe834940-6929-5d66-8168-7c9fbed92499
+		summarizeBy: none
+		sourceColumn: FlightNumber
+
+	column 'OriginAirportID'
+		dataType: int64
+		lineageTag: 473f0424-6481-5c17-b6d4-7f107cd1761d
+		summarizeBy: none
+		sourceColumn: OriginAirportID
+		isHidden
+
+	column 'DestAirportID'
+		dataType: int64
+		lineageTag: ebb76bf3-935f-54d5-8b82-d09ce502db49
+		summarizeBy: none
+		sourceColumn: DestAirportID
+		isHidden
+
+	column 'RouteKey'
+		dataType: string
+		lineageTag: 827cf707-67a2-57af-ab15-2430f3d095e2
+		summarizeBy: none
+		sourceColumn: RouteKey
+		isHidden
+
+	column 'CRSDepTime'
+		dataType: string
+		lineageTag: 29949d5f-0620-5ff3-a213-55bc993fd829
+		summarizeBy: none
+		sourceColumn: CRSDepTime
+
+	column 'ScheduledDepartureMinute'
+		dataType: int64
+		lineageTag: 529f04a9-37d6-56ab-aca1-27ddc55b1c1e
+		summarizeBy: none
+		sourceColumn: ScheduledDepartureMinute
+
+	column 'ScheduledDepartureDayOffset'
+		dataType: int64
+		lineageTag: 298156f4-60ac-535a-adb7-aef7c90136a3
+		summarizeBy: none
+		sourceColumn: ScheduledDepartureDayOffset
+
+	column 'DepartureBand'
+		dataType: string
+		lineageTag: d67ba225-5f24-5989-a08b-eebbccb718f8
+		summarizeBy: none
+		sourceColumn: DepartureBand
+
+	column 'ArrivalDelay'
+		dataType: double
+		lineageTag: 6e34a551-5a5d-59ca-8b4b-950231573c29
+		summarizeBy: none
+		sourceColumn: ArrivalDelay
+
+	column 'NonnegativeArrivalDelay'
+		dataType: double
+		lineageTag: 198e3615-61ab-5869-bc91-a20aee3b3510
+		summarizeBy: none
+		sourceColumn: NonnegativeArrivalDelay
+
+	column 'DepartureDelay'
+		dataType: double
+		lineageTag: b0afddb2-b780-54db-a3f0-fa338a631fda
+		summarizeBy: none
+		sourceColumn: DepartureDelay
+
+	column 'Cancelled'
+		dataType: int64
+		lineageTag: 7243f3f3-c909-57ca-9ce9-451a4ade2f51
+		summarizeBy: none
+		sourceColumn: Cancelled
+
+	column 'Diverted'
+		dataType: int64
+		lineageTag: dcb79d9f-6b58-5fa5-af75-bbc513f556e3
+		summarizeBy: none
+		sourceColumn: Diverted
+
+	column 'EligibleArrival'
+		dataType: int64
+		lineageTag: 2cd322f4-efd3-5761-b7e3-39ef7cb6379d
+		summarizeBy: none
+		sourceColumn: EligibleArrival
+
+	column 'OnTimeArrival'
+		dataType: int64
+		lineageTag: 612ad235-a7de-5abb-8bf1-fdece4eda5c1
+		summarizeBy: none
+		sourceColumn: OnTimeArrival
+
+	column 'ArrivalBand'
+		dataType: string
+		lineageTag: dd8cba2d-a2f6-5aee-a8b1-cc5021a31114
+		summarizeBy: none
+		sourceColumn: ArrivalBand
+		sortByColumn: ArrivalBandSort
+
+	column 'ArrivalBandSort'
+		dataType: int64
+		lineageTag: db110c8f-62df-5211-a316-d81e47ddad91
+		summarizeBy: none
+		sourceColumn: ArrivalBandSort
+
+	column 'CancellationCode'
+		dataType: string
+		lineageTag: 1cfce8b2-01af-5b5e-ab60-a9cec331d5a1
+		summarizeBy: none
+		sourceColumn: CancellationCode
+
+	column 'DistanceMiles'
+		dataType: double
+		lineageTag: d4356ea3-eb2e-58db-b68a-599589cd3b77
+		summarizeBy: none
+		sourceColumn: DistanceMiles
+
+	column 'CarrierDelay'
+		dataType: double
+		lineageTag: c543f986-2068-56af-900c-fce9ce46782f
+		summarizeBy: none
+		sourceColumn: CarrierDelay
+
+	column 'WeatherDelay'
+		dataType: double
+		lineageTag: 00b40783-4f99-5650-bce6-6166a9a5c8a8
+		summarizeBy: none
+		sourceColumn: WeatherDelay
+
+	column 'NASDelay'
+		dataType: double
+		lineageTag: 4532b795-20fa-5b26-8100-13c655562978
+		summarizeBy: none
+		sourceColumn: NASDelay
+
+	column 'SecurityDelay'
+		dataType: double
+		lineageTag: 3041c8e8-0727-5b46-a306-590a13478798
+		summarizeBy: none
+		sourceColumn: SecurityDelay
+
+	column 'LateAircraftDelay'
+		dataType: double
+		lineageTag: b27e3527-65b8-542a-9e77-3b3f69d3c1da
+		summarizeBy: none
+		sourceColumn: LateAircraftDelay
+
+	column 'SourceFile'
+		dataType: string
+		lineageTag: 1198a212-fb1b-57c1-91d4-f8d156be43f6
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+	column 'SourceRow'
+		dataType: int64
+		lineageTag: ef8a7edc-a334-5fe1-b419-88b9c13f5857
+		summarizeBy: none
+		sourceColumn: SourceRow
+
+	/// All reporting-carrier scheduled records touching SFO or JFK, within current filters.
+	measure 'Scheduled flights' = COUNTROWS(FactFlight)
+		lineageTag: 82444391-7b2b-5bc5-828f-10244106e7fc
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Non-cancelled, non-diverted flights with a valid signed arrival delay.
+	measure 'Eligible arrivals' = SUM(FactFlight[EligibleArrival])
+		lineageTag: a1b5800a-deb0-5940-85a8-ade5973a5802
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Eligible arrival delay less than 15 minutes.
+	measure 'On time arrivals' = SUM(FactFlight[OnTimeArrival])
+		lineageTag: d69895b3-cd72-5cda-a9f0-fab45e10eb40
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Eligible on-time arrivals / eligible arrivals; not all scheduled flights.
+	measure 'On time arrival rate' = DIVIDE([On time arrivals],[Eligible arrivals])
+		lineageTag: 5700f01e-dd8d-5aec-8dc8-ae95b8c975c3
+		displayFolder: KPIs
+		formatString: 0.0%
+
+	/// Source cancellation flag equals 1.
+	measure 'Cancelled flights' = SUM(FactFlight[Cancelled])
+		lineageTag: 3b844dc3-0d1e-50bb-99b5-04ce672402c4
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Cancelled records / all scheduled records.
+	measure 'Cancellation rate' = DIVIDE([Cancelled flights],[Scheduled flights])
+		lineageTag: 49176daf-4bd4-5c9e-b228-46e63e964953
+		displayFolder: KPIs
+		formatString: 0.00%
+
+	/// Source diversion flag equals 1.
+	measure 'Diverted flights' = SUM(FactFlight[Diverted])
+		lineageTag: 1cea4a41-35d8-528a-91cf-ab37a6a3b946
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Diverted records / all scheduled records.
+	measure 'Diversion rate' = DIVIDE([Diverted flights],[Scheduled flights])
+		lineageTag: 622be1ea-7eca-5c23-bbd4-ecf667131bd8
+		displayFolder: KPIs
+		formatString: 0.00%
+
+	/// Minutes, including negative early arrivals, among eligible flights.
+	measure 'Mean signed arrival delay' = CALCULATE(AVERAGE(FactFlight[ArrivalDelay]),FactFlight[EligibleArrival]=1)
+		lineageTag: d0bc1206-da99-5c41-8c42-03f2770fb766
+		displayFolder: KPIs
+		formatString: 0.0
+
+	/// Mean of the source nonnegative arrival-delay field, among eligible flights.
+	measure 'Mean nonnegative arrival delay' = CALCULATE(AVERAGE(FactFlight[NonnegativeArrivalDelay]),FactFlight[EligibleArrival]=1)
+		lineageTag: 20c1f0be-53f3-5ebe-aea6-89f3c1192203
+		displayFolder: KPIs
+		formatString: 0.0
+
+	/// 90th percentile of signed arrival delay among eligible flights.
+	measure 'P90 signed arrival delay' = PERCENTILEX.INC(FILTER(FactFlight,FactFlight[EligibleArrival]=1),FactFlight[ArrivalDelay],0.9)
+		lineageTag: 98318f12-3e43-5ef2-ac3c-7fad2c2023d4
+		displayFolder: KPIs
+		formatString: 0.0
+
+	/// Includes cancellations and diversions; these are not assumed to be on time.
+	measure 'Missing arrival records' = COUNTROWS(FILTER(FactFlight,ISBLANK(FactFlight[ArrivalDelay])))
+		lineageTag: ad7c1816-e249-5214-96e6-9c0115d58f8a
+		displayFolder: Quality
+		formatString: #,0
+
+	/// Missing signed arrival delay despite no cancellation/diversion flag.
+	measure 'Unexpected missing arrivals' = COUNTROWS(FILTER(FactFlight,FactFlight[Cancelled]=0 && FactFlight[Diverted]=0 && ISBLANK(FactFlight[ArrivalDelay])))
+		lineageTag: 9f240126-89fc-5c6d-88c0-f92995210efd
+		displayFolder: Quality
+		formatString: #,0
+
+	/// Reported components for eligible flights arriving 15+ minutes late; not all disruptions.
+	measure 'Reported cause minutes' = SUM(FactDelayCause[Minutes])
+		lineageTag: b770c5dd-44bb-5c1f-94f8-6d0a5af18d94
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Eligible delayed flights with at least one nonblank reported cause component.
+	measure 'Cause reporting flights' = DISTINCTCOUNT(FactDelayCause[FlightKey])
+		lineageTag: 772c20c4-2967-53cf-8fcd-efbd2f3cdf4b
+		displayFolder: KPIs
+		formatString: #,0
+
+	/// Share of reported delay-cause minutes in the selected flight scope.
+	measure 'Cause minute share' = DIVIDE([Reported cause minutes],CALCULATE([Reported cause minutes],REMOVEFILTERS(FactDelayCause[DelayCause])))
+		lineageTag: 9ccc190b-fd9d-5900-b64d-c8f55c9491fc
+		displayFolder: KPIs
+		formatString: 0.0%
+
+	/// Analyst comparison screen; not a statistical test.
+	measure 'Volume flag' = IF([Eligible arrivals]<100,"Low volume: eligible n < 100","Eligible n at least 100")
+		lineageTag: b9612493-a0ab-5ef8-a8f9-775889a86445
+		displayFolder: Quality
+
+	/// Makes the on-time denominator visible relative to scheduled records.
+	measure 'Eligible arrival coverage' = DIVIDE([Eligible arrivals],[Scheduled flights])
+		lineageTag: a2ae851a-5976-586d-87cb-4e2f4a71abdf
+		displayFolder: Quality
+		formatString: 0.0%
+
+	/// Dynamic selection title.
+	measure 'Reliability title' = "Reliability | " & FORMAT(MIN(DimDate[Date]),"mmm yyyy") & " to " & FORMAT(MAX(DimDate[Date]),"mmm yyyy")
+		lineageTag: c217c772-7540-5d86-849f-670074a110b1
+		displayFolder: Formatting
+
+	partition FactFlight = m
+		mode: import
+		source =
+			let
+			    Root = if Text.Trim(DataRoot) = "" then error "Set the DataRoot parameter to the extracted portfolio folder before refreshing." else Text.TrimEnd(DataRoot, {"/", "\"}),
+			    Source = Csv.Document(File.Contents(Root & "/02_Flight_Reliability_and_Disruption/data/model/FactFlight.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    Nulls = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+			    Typed = Table.TransformColumnTypes(Nulls, {{"FlightKey", type text}, {"FlightDate", type date}, {"CarrierID", Int64.Type}, {"FlightNumber", type text}, {"OriginAirportID", Int64.Type}, {"DestAirportID", Int64.Type}, {"RouteKey", type text}, {"CRSDepTime", type text}, {"ScheduledDepartureMinute", Int64.Type}, {"ScheduledDepartureDayOffset", Int64.Type}, {"DepartureBand", type text}, {"ArrivalDelay", type number}, {"NonnegativeArrivalDelay", type number}, {"DepartureDelay", type number}, {"Cancelled", Int64.Type}, {"Diverted", Int64.Type}, {"EligibleArrival", Int64.Type}, {"OnTimeArrival", Int64.Type}, {"ArrivalBand", type text}, {"ArrivalBandSort", Int64.Type}, {"CancellationCode", type text}, {"DistanceMiles", type number}, {"CarrierDelay", type number}, {"WeatherDelay", type number}, {"NASDelay", type number}, {"SecurityDelay", type number}, {"LateAircraftDelay", type number}, {"SourceFile", type text}, {"SourceRow", Int64.Type}}, "en-US")
+			in
+			    Typed

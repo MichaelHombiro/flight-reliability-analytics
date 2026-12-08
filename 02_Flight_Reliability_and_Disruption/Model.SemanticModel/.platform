@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "02_Flight_Reliability_and_Disruption"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "027ea7c5-4702-57c1-9d4a-7b4d5c5138c5"
+  }
+}

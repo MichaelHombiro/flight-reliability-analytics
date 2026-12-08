@@ -1,0 +1,20 @@
+name,expression,formatString,description,displayFolder
+Scheduled flights,COUNTROWS(FactFlight),"#,0","All reporting-carrier scheduled records touching SFO or JFK, within current filters.",KPIs
+Eligible arrivals,SUM(FactFlight[EligibleArrival]),"#,0","Non-cancelled, non-diverted flights with a valid signed arrival delay.",KPIs
+On time arrivals,SUM(FactFlight[OnTimeArrival]),"#,0",Eligible arrival delay less than 15 minutes.,KPIs
+On time arrival rate,"DIVIDE([On time arrivals],[Eligible arrivals])",0.0%,Eligible on-time arrivals / eligible arrivals; not all scheduled flights.,KPIs
+Cancelled flights,SUM(FactFlight[Cancelled]),"#,0",Source cancellation flag equals 1.,KPIs
+Cancellation rate,"DIVIDE([Cancelled flights],[Scheduled flights])",0.00%,Cancelled records / all scheduled records.,KPIs
+Diverted flights,SUM(FactFlight[Diverted]),"#,0",Source diversion flag equals 1.,KPIs
+Diversion rate,"DIVIDE([Diverted flights],[Scheduled flights])",0.00%,Diverted records / all scheduled records.,KPIs
+Mean signed arrival delay,"CALCULATE(AVERAGE(FactFlight[ArrivalDelay]),FactFlight[EligibleArrival]=1)",0.0,"Minutes, including negative early arrivals, among eligible flights.",KPIs
+Mean nonnegative arrival delay,"CALCULATE(AVERAGE(FactFlight[NonnegativeArrivalDelay]),FactFlight[EligibleArrival]=1)",0.0,"Mean of the source nonnegative arrival-delay field, among eligible flights.",KPIs
+P90 signed arrival delay,"PERCENTILEX.INC(FILTER(FactFlight,FactFlight[EligibleArrival]=1),FactFlight[ArrivalDelay],0.9)",0.0,90th percentile of signed arrival delay among eligible flights.,KPIs
+Missing arrival records,"COUNTROWS(FILTER(FactFlight,ISBLANK(FactFlight[ArrivalDelay])))","#,0",Includes cancellations and diversions; these are not assumed to be on time.,Quality
+Unexpected missing arrivals,"COUNTROWS(FILTER(FactFlight,FactFlight[Cancelled]=0 && FactFlight[Diverted]=0 && ISBLANK(FactFlight[ArrivalDelay])))","#,0",Missing signed arrival delay despite no cancellation/diversion flag.,Quality
+Reported cause minutes,SUM(FactDelayCause[Minutes]),"#,0",Reported components for eligible flights arriving 15+ minutes late; not all disruptions.,KPIs
+Cause reporting flights,DISTINCTCOUNT(FactDelayCause[FlightKey]),"#,0",Eligible delayed flights with at least one nonblank reported cause component.,KPIs
+Cause minute share,"DIVIDE([Reported cause minutes],CALCULATE([Reported cause minutes],REMOVEFILTERS(FactDelayCause[DelayCause])))",0.0%,Share of reported delay-cause minutes in the selected flight scope.,KPIs
+Volume flag,"IF([Eligible arrivals]<100,""Low volume: eligible n < 100"",""Eligible n at least 100"")",,Analyst comparison screen; not a statistical test.,Quality
+Eligible arrival coverage,"DIVIDE([Eligible arrivals],[Scheduled flights])",0.0%,Makes the on-time denominator visible relative to scheduled records.,Quality
+Reliability title,"""Reliability | "" & FORMAT(MIN(DimDate[Date]),""mmm yyyy"") & "" to "" & FORMAT(MAX(DimDate[Date]),""mmm yyyy"")",,Dynamic selection title.,Formatting

@@ -1,0 +1,28 @@
+project,check,status,detail
+2,Foreign keys FactFlight.FlightDate,PASS,
+2,One-side cardinality DimDate.Date,PASS,
+2,Foreign keys FactFlight.CarrierID,PASS,
+2,One-side cardinality DimCarrier.CarrierID,PASS,
+2,Foreign keys FactFlight.OriginAirportID,PASS,
+2,One-side cardinality DimOrigin.AirportID,PASS,
+2,Foreign keys FactFlight.DestAirportID,PASS,
+2,One-side cardinality DimDestination.AirportID,PASS,
+2,Foreign keys FactFlight.RouteKey,PASS,
+2,One-side cardinality DimRoute.RouteKey,PASS,
+2,Foreign keys FactDelayCause.FlightKey,PASS,
+2,One-side cardinality FactFlight.FlightKey,PASS,
+2,Report field and measure references,PASS,69 references; missing=[]
+2,All visual bounds within canvas,PASS,[]
+2,Relocated CSV FactFlight,PASS,"rows=485063; Python path/read check, not Power Query execution"
+2,Relocated CSV FactDelayCause,PASS,"rows=543310; Python path/read check, not Power Query execution"
+2,Relocated CSV ReportNotes,PASS,"rows=9; Python path/read check, not Power Query execution"
+2,Relocated CSV DimDestination,PASS,"rows=109; Python path/read check, not Power Query execution"
+2,Relocated CSV DimDate,PASS,"rows=365; Python path/read check, not Power Query execution"
+2,Relocated CSV DimOrigin,PASS,"rows=109; Python path/read check, not Power Query execution"
+2,Relocated CSV DimCarrier,PASS,"rows=11; Python path/read check, not Power Query execution"
+2,Relocated CSV DimRoute,PASS,"rows=307; Python path/read check, not Power Query execution"
+2,Every imported table has relocated source,PASS,8
+2,GoogleSQL offline parser,PASS,34 statements; unsupported=[]; errors=[]; no BigQuery dry run/execution
+2,Filter reconciliation: monthly origin groups,PASS,1121 groups x 4 metrics
+2,All eligible rate denominators positive where used,PASS,
+2,Reported cause sum matches eligible late arrival minutes,PASS,All reported component sums vs source nonnegative arrival delay

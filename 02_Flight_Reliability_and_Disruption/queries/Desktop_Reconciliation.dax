@@ -1,0 +1,12 @@
+// Run in Power BI Desktop DAX query view after refresh; compare validation reports.
+EVALUATE
+ROW(
+    "Scheduled flights", [Scheduled flights],
+    "Eligible arrivals", [Eligible arrivals],
+    "On time arrivals", [On time arrivals],
+    "On time arrival rate", [On time arrival rate],
+    "Cancelled flights", [Cancelled flights],
+    "Cancellation rate", [Cancellation rate],
+    "Diverted flights", [Diverted flights],
+    "Diversion rate", [Diversion rate]
+)
